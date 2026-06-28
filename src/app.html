@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="%paraglide.lang%" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		
+		<!-- Default Meta Tags (จะถูก override โดย <svelte:head> ในแต่ละหน้า) -->
+		<title>KONGDED - ของเด็ด รีวิวและเปรียบเทียบสินค้าคุณภาพ</title>
+		<meta name="description" content="รวมรีวิวของเด็ดและไอเทมที่คุณต้องมี เปรียบเทียบสินค้าคุณภาพ วิเคราะห์เจาะลึก" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="KONGDED" />
+		<meta property="og:title" content="KONGDED - ของเด็ด รีวิวและเปรียบเทียบสินค้าคุณภาพ" />
+		<meta property="og:description" content="รวมรีวิวของเด็ดและไอเทมที่คุณต้องมี เปรียบเทียบสินค้าคุณภาพ วิเคราะห์เจาะลึก" />
+		<meta property="og:image" content="https://www.kongded.com/og-image.webp" />
+		<meta property="og:image:type" content="image/webp" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="KONGDED - ของเด็ด" />
+		<meta property="og:locale" content="th_TH" />
+		
+		<!-- Twitter Card (ใช้รูปเฉพาะสำหรับ Twitter 1200x675) -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="KONGDED - ของเด็ด รีวิวและเปรียบเทียบสินค้าคุณภาพ" />
+		<meta name="twitter:description" content="รวมรีวิวของเด็ดและไอเทมที่คุณต้องมี เปรียบเทียบสินค้าคุณภาพ วิเคราะห์เจาะลึก" />
+		<meta name="twitter:image" content="https://www.kongded.com/og-twitter.webp" />
+		<meta name="twitter:image:alt" content="KONGDED - ของเด็ด" />
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		
+		<!-- Android/Chrome -->
+		<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+		<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+		
+		<!-- PWA Manifest -->
+		<link rel="manifest" href="/site.webmanifest" />
+		
+		<!-- Theme Color -->
+		<meta name="theme-color" content="#ffffff" />
+		
+		<!-- DNS Prefetch for Social Media -->
+		<link rel="dns-prefetch" href="//facebook.com" />
+		<link rel="dns-prefetch" href="//youtube.com" />
+		<link rel="dns-prefetch" href="//instagram.com" />
+		<link rel="dns-prefetch" href="//x.com" />
+		<link rel="dns-prefetch" href="//tiktok.com" />
+		
+		<!-- Preconnect for External Resources (Add if using CDNs) -->
+		<!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://cdn.example.com" crossorigin /> -->
+		
+		%sveltekit.head%
+		<!-- 
+			Theme Flash Prevention Script
+			Note: CSP warnings in Chrome DevTools during development are expected.
+			In production, SvelteKit handles CSP automatically via HTTP headers.
+			This inline script is necessary to prevent theme flash on page load.
+		-->
+		<script>
+			// Theme Flash Prevention - ต้องรันก่อนการ render ทั้งหมด
+			(function() {
+				try {
+					const savedTheme = localStorage.getItem('theme');
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					
+					// ถ้ามี saved theme ให้ใช้ ถ้าไม่มีให้ใช้ system preference
+					const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+					
+					document.documentElement.setAttribute('data-theme', theme);
+					
+					// บันทึก theme ถ้ายังไม่มี (สำหรับครั้งแรกที่เข้ามา)
+					if (!savedTheme) {
+						localStorage.setItem('theme', theme);
+					}
+				} catch (e) {
+					// Fallback to light theme if localStorage is not available
+					document.documentElement.setAttribute('data-theme', 'light');
+				}
+			})();
+		</script>
+		<style>
+			/* Prevent flash of unstyled content */
+			html {
+				color-scheme: light;
+			}
+			html[data-theme="dark"] {
+				color-scheme: dark;
+			}
+			
+			/* Optimize focus visible for accessibility */
+			*:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 2px;
+			}
+		</style>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

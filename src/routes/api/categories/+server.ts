@@ -1,0 +1,60 @@
+import { json } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
+
+export const GET: RequestHandler = async () => {
+	// จำลองข้อมูล 50 Categories เหมือนดึงมาจาก Database
+	const categories = [
+		{ id: 1, name: 'Technology', slug: 'technology', description: 'รวมนวัตกรรมและอุปกรณ์ไอทีล่าสุด', icon: 'lucide:cpu' },
+		{ id: 2, name: 'Home', slug: 'home', description: 'ไอเทมแต่งบ้านและเครื่องใช้ไฟฟ้าในครัวเรือน', icon: 'lucide:home' },
+		{ id: 3, name: 'Life Style', slug: 'life-style', description: 'แนวทางการใช้ชีวิตและของใช้ทั่วไป', icon: 'lucide:coffee' },
+		{ id: 4, name: 'Tools', slug: 'tools', description: 'เครื่องมือช่างและอุปกรณ์ปรับปรุงบ้าน', icon: 'lucide:wrench' },
+		{ id: 5, name: 'Health', slug: 'health', description: 'อุปกรณ์เพื่อสุขภาพและการดูแลตัวเอง', icon: 'lucide:heart-pulse' },
+		{ id: 6, name: 'Outdoor', slug: 'outdoor', description: 'อุปกรณ์แคมป์ปิ้งและการผจญภัย', icon: 'lucide:tent' },
+		{ id: 7, name: 'Design', slug: 'design', description: 'แรงบันดาลใจและการออกแบบที่สวยงาม', icon: 'lucide:palette' },
+		{ id: 8, name: 'Auto', slug: 'auto', description: 'อุปกรณ์เสริมสำหรับรถยนต์และยานพาหนะ', icon: 'lucide:car' },
+		{ id: 9, name: 'Sports', slug: 'sports', description: 'อุปกรณ์กีฬาและกิจกรรมกลางแจ้ง', icon: 'lucide:dumbbell' },
+		{ id: 10, name: 'Work', slug: 'work', description: 'อุปกรณ์เสริมประสิทธิภาพการทำงานและ Office Setup', icon: 'lucide:briefcase' },
+		{ id: 11, name: 'Beauty', slug: 'beauty', description: 'เครื่องสำอางและการดูแลผิวพรรณ', icon: 'lucide:sparkles' },
+		{ id: 12, name: 'Hobby', slug: 'hobby', description: 'ของสะสมและกิจกรรมยามว่าง', icon: 'lucide:smile' },
+		{ id: 13, name: 'Fashion', slug: 'fashion', description: 'เสื้อผ้า รองเท้า และเครื่องประดับ', icon: 'lucide:shirt' },
+		{ id: 14, name: 'Kitchen', slug: 'kitchen', description: 'เครื่องครัวและอุปกรณ์ทำอาหาร', icon: 'lucide:utensils' },
+		{ id: 15, name: 'Photography', slug: 'photography', description: 'กล้อง เลนส์ และอุปกรณ์ถ่ายภาพ', icon: 'lucide:camera' },
+		{ id: 16, name: 'Gaming', slug: 'gaming', description: 'เครื่องเกมและอุปกรณ์เกมมิ่งเกียร์', icon: 'lucide:gamepad-2' },
+		{ id: 17, name: 'Audio', slug: 'audio', description: 'หูฟัง ลำโพง และระบบเสียง', icon: 'lucide:headphones' },
+		{ id: 18, name: 'Travel', slug: 'travel', description: 'อุปกรณ์เดินทางและกระเป๋าเดินทาง', icon: 'lucide:plane' },
+		{ id: 19, name: 'Books', slug: 'books', description: 'หนังสือและอุปกรณ์การอ่าน', icon: 'lucide:book-open' },
+		{ id: 20, name: 'Stationery', slug: 'stationery', description: 'เครื่องเขียนและอุปกรณ์สำนักงาน', icon: 'lucide:pen-tool' },
+		{ id: 21, name: 'Smart Home', slug: 'smart-home', description: 'อุปกรณ์บ้านอัจฉริยะและการเชื่อมต่อ', icon: 'lucide:smartphone' },
+		{ id: 22, name: 'Wellness', slug: 'wellness', description: 'การพักผ่อนและการดูแลจิตใจ', icon: 'lucide:flower' },
+		{ id: 23, name: 'Gardening', slug: 'gardening', description: 'อุปกรณ์จัดสวนและต้นไม้', icon: 'lucide:leaf' },
+		{ id: 24, name: 'Pets', slug: 'pets', description: 'อาหารและอุปกรณ์สำหรับสัตว์เลี้ยง', icon: 'lucide:dog' },
+		{ id: 25, name: 'Minimal', slug: 'minimal', description: 'สินค้าสไตล์มินิมอล เรียบง่ายแต่ดูดี', icon: 'lucide:circle' },
+		{ id: 26, name: 'Education', slug: 'education', description: 'สื่อการเรียนรู้และคอร์สออนไลน์', icon: 'lucide:graduation-cap' },
+		{ id: 27, name: 'Music', slug: 'music', description: 'เครื่องดนตรีและอุปกรณ์เสียง', icon: 'lucide:music' },
+		{ id: 28, name: 'Finance', slug: 'finance', description: 'อุปกรณ์ช่วยจัดการการเงินและบัญชี', icon: 'lucide:banknote' },
+		{ id: 29, name: 'Fitness', slug: 'fitness', description: 'อุปกรณ์ออกกำลังกายในบ้าน', icon: 'lucide:activity' },
+		{ id: 30, name: 'Parenting', slug: 'parenting', description: 'สินค้าสำหรับแม่และเด็ก', icon: 'lucide:baby' },
+		{ id: 31, name: 'Security', slug: 'security', description: 'ระบบรักษาความปลอดภัยและการป้องกัน', icon: 'lucide:shield' },
+		{ id: 32, name: 'Cleaning', slug: 'cleaning', description: 'อุปกรณ์ทำความสะอาดบ้าน', icon: 'lucide:brush' },
+		{ id: 33, name: 'Organizer', slug: 'organizer', description: 'กล่องเก็บของและการจัดระเบียบ', icon: 'lucide:package' },
+		{ id: 34, name: 'Furniture', slug: 'furniture', description: 'เฟอร์นิเจอร์ชิ้นเด็ดสำหรับบ้าน', icon: 'lucide:armchair' },
+		{ id: 35, name: 'Gift Ideas', slug: 'gift-ideas', description: 'ไอเดียของขวัญสำหรับทุกโอกาส', icon: 'lucide:gift' },
+		{ id: 36, name: 'DIY', slug: 'diy', description: 'งานประดิษฐ์และโปรเจกต์ทำเอง', icon: 'lucide:hammer' },
+		{ id: 37, name: 'Software', slug: 'software', description: 'แอปพลิเคชันและโปรแกรมเสริม', icon: 'lucide:code' },
+		{ id: 38, name: 'Eco Friendly', slug: 'eco-friendly', description: 'สินค้ารักษ์โลกและเป็นมิตรกับสิ่งแวดล้อม', icon: 'lucide:recycle' },
+		{ id: 39, name: 'Lighting', slug: 'lighting', description: 'โคมไฟและการจัดแสงในอาคาร', icon: 'lucide:lightbulb' },
+		{ id: 40, name: 'Watches', slug: 'watches', description: 'นาฬิกาข้อมือและ Smartwatch', icon: 'lucide:watch' },
+		{ id: 41, name: 'Backpacks', slug: 'backpacks', description: 'กระเป๋าเป้สำหรับใช้งานทุกวัน', icon: 'lucide:bag' },
+		{ id: 42, name: 'Tablets', slug: 'tablets', description: 'แท็บเล็ตและอุปกรณ์เสริม', icon: 'lucide:tablet' },
+		{ id: 43, name: 'Decor', slug: 'decor', description: 'ของตกแต่งบ้านเพื่อความสวยงาม', icon: 'lucide:image' },
+		{ id: 44, name: 'Wellness Gear', slug: 'wellness-gear', description: 'อุปกรณ์นวดและผ่อนคลาย', icon: 'lucide:bed' },
+		{ id: 45, name: 'Appliance', slug: 'appliance', description: 'เครื่องใช้ไฟฟ้าขนาดเล็ก', icon: 'lucide:plug' },
+		{ id: 46, name: 'Storage', slug: 'storage', description: 'อุปกรณ์จัดเก็บข้อมูลไอที', icon: 'lucide:database' },
+		{ id: 47, name: 'Workspace', slug: 'workspace', description: 'การจัดโต๊ะทำงานให้น่าอยู่', icon: 'lucide:layout' },
+		{ id: 48, name: 'Smart Watch', slug: 'smart-watch-cat', description: 'นาฬิกาอัจฉริยะเพื่อคนรุ่นใหม่', icon: 'lucide:timer' },
+		{ id: 49, name: 'Ergonomic', slug: 'ergonomic', description: 'สินค้าเพื่อสรีระและการลดความเมื่อยล้า', icon: 'lucide:accessibility' },
+		{ id: 50, name: 'Collectibles', slug: 'collectibles', description: 'ของสะสมหายากและโมเดล', icon: 'lucide:box' }
+	];
+
+	return json(categories);
+};
